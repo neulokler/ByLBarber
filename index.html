@@ -543,7 +543,3 @@
 </body>
 </html>
 '''
-
-out = Path("/mnt/data/index.html")
-out.write_text(html, encoding="utf-8")
-print(f"Archivo creado: {out} ({out.stat().st_size:,} bytes)")
