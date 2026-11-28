@@ -1,85 +1,382 @@
-<!doctype html>
+html = r'''<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="B&L Barber Studio. Estilo, precisión y cuidado personal en Badalona. Reserva tu cita online.">
-  <title>B&L Barber Studio | Badalona</title>
+  <meta name="description" content="B&L Barber Studio en Badalona. Cortes de cabello, arreglo de barba y estilos personalizados. Consulta nuestros trabajos y reserva tu cita online.">
+  <meta property="og:title" content="B&L Barber Studio | Badalona">
+  <meta property="og:description" content="Estilo, precisión y cuidado personal. Descubre nuestros servicios y trabajos. Reserva tu cita.">
+  <meta property="og:type" content="website">
+  <title>B&L Barber Studio | Barbería en Badalona</title>
+  <link rel="icon" href="assets/logo-byl.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root{--black:#101010;--panel:#171717;--gold:#c7a568;--cream:#f2eee6;--muted:#aaa49a}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:var(--black);color:var(--cream);font-family:"DM Sans",sans-serif}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1160px,90%);margin:auto}
-    .topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-    header{position:sticky;top:0;z-index:5;background:rgba(16,16,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff16}
-    nav{height:82px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:13px}
-    .brand img{width:55px;height:55px;object-fit:cover;border-radius:50%}
-    .brand span{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:3px}
-    .brand small{display:block;font:9px "DM Sans",sans-serif;letter-spacing:4px;color:var(--gold);margin-top:2px}
-    .links{display:flex;gap:30px;color:#d5d0c7;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-    .links a:hover{color:var(--gold)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:600;letter-spacing:1.7px;text-transform:uppercase;transition:.25s}
-    .btn:hover{background:var(--gold);color:#111}
-    .hero{min-height:690px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:74px 0 88px}
-    .eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
-    h1,h2{font-family:"Cormorant Garamond",serif;font-weight:500}
-    h1{font-size:clamp(56px,7vw,96px);line-height:.91;margin:25px 0}
-    h1 em{color:var(--gold);font-style:normal}
-    .intro{max-width:450px;color:#bdb7ad;line-height:1.9;font-size:14px;margin-bottom:32px}
-    .hero-logo{width:110px;height:110px;object-fit:cover;border-radius:50%;margin-bottom:24px;box-shadow:0 8px 45px #000}
-    .hero-photo{position:relative}
-    .hero-photo:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #c7a56875;z-index:0}
-    .hero-photo img{position:relative;z-index:1;width:100%;height:560px;object-fit:cover;object-position:center;border:1px solid #ffffff25;filter:saturate(.78)}
-    .photo-note{position:absolute;z-index:2;bottom:20px;left:-22px;background:var(--gold);color:#17130d;padding:13px 18px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-    section{padding:100px 0;border-top:1px solid #ffffff12}
-    .section-head{text-align:center;max-width:650px;margin:0 auto 50px}
-    h2{font-size:clamp(38px,5vw,58px);margin:12px 0}
-    .section-head p,.copy{color:var(--muted);font-size:14px;line-height:1.9}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:var(--panel);border:1px solid #ffffff12;padding:30px;min-height:190px}
-    .card .num{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:28px}
-    .card h3{font:500 26px "Cormorant Garamond",serif;margin:20px 0 8px}
-    .card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
-    .price{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:30px;margin-top:22px}
-    .price small{font:10px "DM Sans",sans-serif;color:var(--muted);letter-spacing:1px}
-    .services-note{text-align:center;color:#89837a;font-size:11px;margin:24px auto 0;line-height:1.7}
-    .space{display:grid;grid-template-columns:1.05fr .95fr;gap:7%;align-items:center}
-    .space img{width:100%;height:480px;object-fit:cover;object-position:center}
-    .space .copy{max-width:430px}
-    .booking{background:linear-gradient(135deg,#1d1a15,#111 65%);text-align:center}
-    .booking p{color:var(--muted);line-height:1.8;max-width:540px;margin:0 auto 30px;font-size:14px}
-    .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:center}
-    .contact-item{padding:26px;border:1px solid #ffffff18}
-    .contact-item strong{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
-    .contact-item span{font-size:14px;color:#ddd}
-    footer{padding:30px 0;color:#827d75;font-size:10px;letter-spacing:1px;text-align:center;border-top:1px solid #ffffff12}
-    @media(max-width:760px){
-      nav{height:70px}.links{display:none}.brand img{width:46px;height:46px}
-      .hero{grid-template-columns:1fr;padding:55px 0 70px;gap:48px;min-height:auto}
-      .hero-photo img{height:440px}.hero-photo:before{inset:12px -10px -12px 10px}
-      .photo-note{left:-8px}.cards{grid-template-columns:1fr}.space{grid-template-columns:1fr;gap:35px}
-      .space img{height:390px}section{padding:75px 0}.contact-grid{grid-template-columns:1fr}
+    :root {
+      --black: #101010;
+      --panel: #171717;
+      --panel-soft: #1d1b18;
+      --gold: #c7a568;
+      --cream: #f2eee6;
+      --muted: #aaa49a;
+      --line: #ffffff18;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 95px; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, 90%); margin: auto; }
+    .topline { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(16,16,16,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; flex-shrink: 0; }
+    .brand img { width: 54px; height: 54px; object-fit: cover; border-radius: 50%; }
+    .brand-name {
+      font: 600 23px "Cormorant Garamond", serif;
+      letter-spacing: 3px;
+    }
+    .brand-name small {
+      display: block;
+      margin-top: 2px;
+      color: var(--gold);
+      font: 9px "DM Sans", sans-serif;
+      letter-spacing: 4px;
+    }
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: #d5d0c7;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .links a:hover, .text-link:hover { color: var(--gold); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 21px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .25s ease;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--gold); color: #111; }
+    .btn-filled { background: var(--gold); color: #111; }
+    .btn-filled:hover { background: #d8b77c; }
+
+    .hero {
+      min-height: 670px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 6%;
+      padding: 72px 0 86px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 500; }
+    h1 {
+      margin: 23px 0;
+      font-size: clamp(58px, 7vw, 94px);
+      line-height: .91;
+    }
+    h1 em { color: var(--gold); font-style: normal; }
+    .intro {
+      max-width: 455px;
+      margin: 0 0 30px;
+      color: #bdb7ad;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 23px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 8px 40px #000;
+    }
+    .hero-photo { position: relative; }
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 1px solid #c7a56875;
+    }
+    .hero-photo img {
+      position: relative;
+      width: 100%;
+      height: 550px;
+      object-fit: cover;
+      object-position: center;
+      border: 1px solid #ffffff25;
+      filter: saturate(.82);
+    }
+    .photo-note {
+      position: absolute;
+      z-index: 2;
+      bottom: 20px;
+      left: -22px;
+      padding: 13px 18px;
+      background: var(--gold);
+      color: #17130d;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    section { padding: 94px 0; border-top: 1px solid #ffffff12; }
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    h2 { margin: 12px 0; font-size: clamp(40px, 5vw, 60px); line-height: 1; }
+    .section-head p, .copy {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .service-card {
+      min-height: 245px;
+      padding: 29px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: #c7a56880; }
+    .service-number { color: var(--gold); font: 28px "Cormorant Garamond", serif; }
+    .service-card h3 { margin: 17px 0 8px; font-size: 28px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .service-bottom {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .price { color: var(--gold); font: 30px "Cormorant Garamond", serif; white-space: nowrap; }
+    .duration { color: var(--muted); font-size: 10px; letter-spacing: .7px; }
+    .services-note {
+      margin: 24px auto 0;
+      color: #89837a;
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .gallery { background: #131313; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 310px;
+      background: #222;
+      border: 1px solid var(--line);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-card:hover img { transform: scale(1.045); }
+    .gallery-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 42px 18px 17px;
+      background: linear-gradient(transparent, rgba(0,0,0,.88));
+      color: #fff;
+      font: 22px "Cormorant Garamond", serif;
+    }
+    .gallery-caption small {
+      display: block;
+      margin-top: 4px;
+      color: #d5c6a9;
+      font: 9px "DM Sans", sans-serif;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .gallery-help {
+      margin: 25px auto 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .space {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 7%;
+      align-items: center;
+    }
+    .space img { width: 100%; height: 470px; object-fit: cover; }
+    .space .copy { max-width: 440px; }
+
+    .booking {
+      background: linear-gradient(135deg, #211d16, #111 68%);
+      text-align: center;
+    }
+    .booking p {
+      max-width: 550px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      text-align: center;
+    }
+    .contact-item { padding: 25px; border: 1px solid var(--line); }
+    .contact-item strong {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .contact-item span { color: #ddd; font-size: 14px; line-height: 1.7; }
+    .text-link { transition: color .2s ease; }
+    .map-action { margin-top: 27px; text-align: center; }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      color: #827d75;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-align: center;
+    }
+    .floating-whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 18px;
+      border: 1px solid #5b9b68;
+      border-radius: 40px;
+      background: #1e6b3a;
+      color: #fff;
+      box-shadow: 0 8px 28px #0008;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .floating-whatsapp:hover { background: #258348; }
+
+    @media (max-width: 900px) {
+      .links { gap: 13px; font-size: 10px; }
+      .nav-booking { padding: 12px 14px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      nav { min-height: 70px; }
+      .links { display: none; }
+      .brand img { width: 45px; height: 45px; }
+      .brand-name { font-size: 21px; }
+      .nav-booking { padding: 11px 13px; font-size: 9px; }
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 45px;
+        padding: 52px 0 68px;
+      }
+      .hero-photo img { height: 430px; }
+      .hero-photo::before { inset: 12px -10px -12px 10px; }
+      .photo-note { left: -8px; }
+      section { padding: 72px 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gallery-card { min-height: 220px; }
+      .gallery-card img { height: 245px; }
+      .gallery-caption { padding: 35px 12px 12px; font-size: 19px; }
+      .space { grid-template-columns: 1fr; gap: 32px; }
+      .space img { height: 360px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card img { height: 330px; }
+      .floating-whatsapp { right: 13px; bottom: 13px; padding: 12px 15px; }
     }
   </style>
 </head>
+
 <body>
   <div class="topline"></div>
+
   <header>
-    <nav class="wrap">
+    <nav class="wrap" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="B&L Barber Studio, inicio">
-        <img src="assets/logo-byl.jpg" alt="Logotipo B&L Barber Studio">
-        <span>B&L<small>BARBER STUDIO</small></span>
+        <img src="assets/logo-byl.jpg" alt="Logotipo de B&L Barber Studio">
+        <span class="brand-name">B&L<small>BARBER STUDIO</small></span>
       </a>
+
       <div class="links">
-        <a href="#servicios">Servicios</a><a href="#estudio">El estudio</a><a href="#contacto">Contacto</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Nuestros trabajos</a>
+        <a href="#estudio">El estudio</a>
+        <a href="#contacto">Contacto</a>
       </div>
-      <a class="btn" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener">Reservar cita</a>
+
+      <a class="btn nav-booking" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener noreferrer">Reservar cita ↗</a>
     </nav>
   </header>
 
@@ -87,41 +384,105 @@
     <div class="wrap hero" id="inicio">
       <div>
         <img class="hero-logo" src="assets/logo-byl.jpg" alt="B&L Barber Studio">
-        <div class="eyebrow">Badalona · Barber Studio</div>
+        <div class="eyebrow">B&L Barber Studio · Badalona</div>
         <h1>Tu estilo.<br><em>Tu identidad.</em></h1>
-        <p class="intro">Un espacio para cuidar tu imagen, encontrar tu estilo y salir sintiéndote mejor. Atención al detalle y una experiencia pensada para ti.</p>
-        <a class="btn" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener">Reserva tu momento&nbsp; ↗</a>
+        <p class="intro">En B&L Barber Studio cuidamos cada detalle para que encuentres tu estilo. Un espacio donde la precisión, la técnica y la atención personalizada marcan la diferencia.</p>
+        <a class="btn btn-filled" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener noreferrer">Reserva tu momento ↗</a>
       </div>
+
       <div class="hero-photo">
-        <img src="assets/local-byl.jpg" alt="Interior del local B&L Barber Studio en Badalona">
+        <img src="assets/local-byl.jpg" alt="Interior de B&L Barber Studio en Badalona">
         <div class="photo-note">Estilo · Precisión · Experiencia</div>
       </div>
     </div>
 
+    <!-- SERVICIOS: actualiza aquí nombres, descripciones, precios y duración -->
     <section id="servicios">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">El cuidado empieza aquí</div>
-          <h2>Servicios</h2>
-          <p>Una atención personalizada para mantener tu imagen a punto. Consulta los servicios disponibles y sus tarifas actualizadas en nuestra agenda online.</p>
+          <div class="eyebrow">Nuestros servicios</div>
+          <h2>Elige tu estilo</h2>
+          <p>Descubre nuestros servicios y encuentra el acabado que mejor encaja contigo. Para consultar disponibilidad y reservar, accede a nuestra agenda online.</p>
         </div>
-        <div class="cards">
-          <article class="card"><div class="num">01</div><h3>Corte caballero</h3><p>Corte personalizado para mantener tu estilo siempre impecable.</p><div class="price">10 € <small>· 30 min</small></div></article>
-          <article class="card"><div class="num">02</div><h3>Recorte de barba</h3><p>Perfilado y arreglo para un acabado limpio y definido.</p><div class="price">5 € <small>· 15 min</small></div></article>
-          <article class="card"><div class="num">03</div><h3>Rapado</h3><p>Un acabado uniforme, preciso y cómodo.</p><div class="price">15 € <small>· 30 min</small></div></article>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-number">01</div>
+            <h3>Corte caballero</h3>
+            <p>Corte personalizado y acabado cuidado para mantener tu estilo siempre impecable.</p>
+            <div class="service-bottom"><span class="price">10 €</span><span class="duration">30 MIN</span></div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <h3>Arreglo de barba</h3>
+            <p>Perfilado y arreglo de barba para conseguir un acabado limpio y definido.</p>
+            <div class="service-bottom"><span class="price">5 €</span><span class="duration">15 MIN</span></div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <h3>Rapado</h3>
+            <p>Un acabado uniforme, preciso y cómodo, cuidando cada detalle.</p>
+            <div class="service-bottom"><span class="price">15 €</span><span class="duration">30 MIN</span></div>
+          </article>
         </div>
-        <p class="services-note">Precios y duración según la ficha de reservas de Booksy. Confirma disponibilidad y posibles actualizaciones al reservar.</p>
+
+        <p class="services-note">Precios y duración orientativos según la información facilitada. Confirma las tarifas y la disponibilidad en Booksy.</p>
+        <p style="text-align:center;margin-top:25px">
+          <a class="btn" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener noreferrer">Ver todos los servicios en Booksy ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- GALERÍA: sustituye las imágenes de ejemplo por fotografías autorizadas de tus clientes -->
+    <section class="gallery" id="galeria">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Nuestro trabajo</div>
+          <h2>Galería de estilos</h2>
+          <p>Una selección de cortes y trabajos realizados en B&L Barber Studio. Cada estilo tiene su personalidad; descubre algunos de nuestros resultados.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="assets/galeria/corte-01.jpg" alt="Corte realizado en B&L Barber Studio, trabajo 1" loading="lazy">
+            <div class="gallery-caption">Corte y estilo<small>B&L Barber Studio</small></div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/galeria/corte-02.jpg" alt="Corte realizado en B&L Barber Studio, trabajo 2" loading="lazy">
+            <div class="gallery-caption">Degradado<small>B&L Barber Studio</small></div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/galeria/corte-03.jpg" alt="Corte realizado en B&L Barber Studio, trabajo 3" loading="lazy">
+            <div class="gallery-caption">Estilo urbano<small>B&L Barber Studio</small></div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/galeria/corte-04.jpg" alt="Corte realizado en B&L Barber Studio, trabajo 4" loading="lazy">
+            <div class="gallery-caption">Corte clásico<small>B&L Barber Studio</small></div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/galeria/corte-05.jpg" alt="Arreglo de barba realizado en B&L Barber Studio" loading="lazy">
+            <div class="gallery-caption">Barba y perfilado<small>B&L Barber Studio</small></div>
+          </article>
+          <article class="gallery-card">
+            <img src="assets/galeria/corte-06.jpg" alt="Trabajo de barbería realizado en B&L Barber Studio, trabajo 6" loading="lazy">
+            <div class="gallery-caption">Tu próximo look<small>B&L Barber Studio</small></div>
+          </article>
+        </div>
+
+        <p class="gallery-help">¿Te gusta alguno de estos estilos? <a class="text-link" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener noreferrer">Reserva tu cita aquí ↗</a></p>
       </div>
     </section>
 
     <section id="estudio">
       <div class="wrap space">
-        <img src="assets/local-byl.jpg" alt="Vista del interior del establecimiento B&L">
+        <img src="assets/local-byl.jpg" alt="Instalaciones de B&L Barber Studio" loading="lazy">
         <div>
           <div class="eyebrow">Conoce B&L</div>
           <h2>Un espacio<br>para ti.</h2>
-          <p class="copy">Nuestro estudio en Badalona te espera en un ambiente cómodo y preparado para dedicarte tiempo. Ven a conocernos y reserva tu próxima visita online.</p>
-          <a class="btn" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener">Ver disponibilidad&nbsp; ↗</a>
+          <p class="copy">Te esperamos en nuestro estudio de Badalona, en un ambiente cómodo y preparado para dedicarte tiempo. Ven a conocernos y déjanos ayudarte a encontrar tu próximo estilo.</p>
+          <a class="btn" href="https://maps.app.goo.gl/aTE3NnCGTW5UB2L49" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
         </div>
       </div>
     </section>
@@ -130,8 +491,8 @@
       <div class="wrap">
         <div class="eyebrow">Tu cita empieza aquí</div>
         <h2>Haz espacio para tu estilo.</h2>
-        <p>Consulta horarios, servicios y disponibilidad en nuestra página de reservas. Elige el momento que mejor te venga.</p>
-        <a class="btn" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener">Reservar en Booksy&nbsp; ↗</a>
+        <p>Consulta los servicios, revisa los horarios disponibles y elige el momento que mejor te venga. Te esperamos en B&L Barber Studio.</p>
+        <a class="btn btn-filled" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener noreferrer">Reservar en Booksy ↗</a>
       </div>
     </section>
 
@@ -141,16 +502,48 @@
           <div class="eyebrow">Estamos en Badalona</div>
           <h2>Ven a B&L</h2>
         </div>
+
         <div class="contact-grid">
-          <div class="contact-item"><strong>Dirección</strong><span>Avinguda de Catalunya 44, local 4, Badalona</span></div>
-          <div class="contact-item"><strong>Horario</strong><span>Todos los días · 10:00 – 21:00</span></div>
-          <div class="contact-item"><strong>WhatsApp</strong><span><a href="https://wa.me/34613969620" target="_blank" rel="noopener">613 969 620 · Escríbenos ↗</a></span></div>
-          <div class="contact-item"><strong>Reservas online</strong><span><a href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener">Reserva tu cita en Booksy ↗</a></span></div>
+          <div class="contact-item">
+            <strong>Dirección</strong>
+            <span>Avinguda de Catalunya 44, local 4, Badalona</span>
+          </div>
+          <div class="contact-item">
+            <strong>Horario</strong>
+            <span>Todos los días · 10:00 – 21:00</span>
+          </div>
+          <div class="contact-item">
+            <strong>WhatsApp</strong>
+            <span><a class="text-link" href="https://wa.me/34613969620" target="_blank" rel="noopener noreferrer">613 969 620 · Escríbenos ↗</a></span>
+          </div>
+          <div class="contact-item">
+            <strong>Reservas online</strong>
+            <span><a class="text-link" href="https://booksy.com/es-es/190726_b-l-barber_barberia_48852_badalona" target="_blank" rel="noopener noreferrer">Reserva tu cita en Booksy ↗</a></span>
+          </div>
         </div>
-        <p style="text-align:center;margin-top:28px"><a class="btn" href="https://www.google.com/maps/place/Jarony+New+Hair/@41.4493705,2.230382,17z/" target="_blank" rel="noopener">Cómo llegar&nbsp; ↗</a></p>
+
+        <div class="map-action">
+          <a class="btn" href="https://maps.app.goo.gl/aTE3NnCGTW5UB2L49" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps ↗</a>
+        </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap">B&L BARBER STUDIO · BADALONA · © 2026</div></footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/34613969620" target="_blank" rel="noopener noreferrer" aria-label="Contactar con B&L Barber Studio por WhatsApp">
+    WhatsApp · 613 969 620
+  </a>
+
+  <footer>
+    <div class="wrap">B&L BARBER STUDIO · BADALONA · © <span id="year">2026</span></div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
+'''
+
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"Archivo creado: {out} ({out.stat().st_size:,} bytes)")
